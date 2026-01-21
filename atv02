@@ -1,0 +1,38 @@
+using System;
+
+namespace AtividadeAula2
+{
+    {
+        public string NumeroDaConta {get;private set;}
+        public string Titular {get;private set;}
+        public double Saldo {get;private set;}
+        public ContaBancaria(string numero,string titular)
+        {
+            this.NumeroDaConta = numero;
+            this.Titular = titular;
+            this.Saldo = 0.0;
+        }
+        if(valor>0)
+        {
+            Saldo += valor;
+            Console.WriteLine($"[SUCESSO] Depósito de R$ {valor:F2} realizado na conta de {Titular}.");
+        }
+        else
+        {
+            Console.WriteLine("[ERRO] O valor do depósito deve ser positivo.");
+        }
+    }
+    public void Sacar(double valor)
+    {
+        if(valor>0 && Saldo >= valor)
+        {
+            Saldo -= valor;
+            Console.WriteLine($"[SUCESSO] Saque de R$ {valor:F2} realizado.");
+        }
+        else
+        {
+            Console.WriteLine($"[ERRO] Saque de R$ {valor:F2} negado. Saldo insuficiente ou valor inválido.");
+        }
+    }
+}
+   
