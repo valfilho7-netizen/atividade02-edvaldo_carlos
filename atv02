@@ -2,6 +2,7 @@ using System;
 
 namespace AtividadeAula2
 {
+    public class ContaBancaria
     {
         public string NumeroDaConta {get;private set;}
         public string Titular {get;private set;}
@@ -33,6 +34,29 @@ namespace AtividadeAula2
         {
             Console.WriteLine($"[ERRO] Saque de R$ {valor:F2} negado. Saldo insuficiente ou valor inválido.");
         }
+    }
+    public void ExibirExtrato()
+    {
+        Console.WriteLine($"---Extrato:{Titular}(Conta:{NumeroDaConta})---");
+        Console.WriteLine($"Saldo Atual: R$ {Saldo:F2}");
+        Console.WriteLine("------------------------------------------");
+    }
+}
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine("===INICIANDO SISTEMA BANCÁRIO(AULA 2)===\n");
+        ContaBancaria minhaConta = new ContaBancaria("45612-3", "Cefras Mandu");
+        minhaConta.ExibirExtrato();
+        minhaConta.Depositar(500.00);
+        minhaConta.Sacar(200.00);
+        minhaConta.ExibirExtrato();
+        Console.WriteLine("Tentando sacar valor maior que o saldo...");
+        minhaConta.Sacar(1000.00);
+        minhaConta.ExibirExtrato();
+        Console.WriteLine("\nPressione qualquer tecla para encerrar...");
+        Console.ReadKey();
     }
 }
    
